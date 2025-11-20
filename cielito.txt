@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Cielito</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #000; /* Fondo negro */
+            color: #fff; /* Texto blanco */
+            text-align: center;
+            padding: 50px;
+            margin: 0;
+            overflow: hidden; /* Oculta las barras de desplazamiento */
+        }
+        h1 {
+            color: #e91e63; /* Rosa fuerte */
+        }
+        .heart {
+            position: absolute;
+            font-size: 2em;
+            color: red;
+            animation: fallingHeart 5s linear infinite;
+        }
+        @keyframes fallingHeart {
+            0% {
+                transform: translateY(-10vh) translateX(0);
+                opacity: 0;
+            }
+            20% {
+                opacity: 1;
+            }
+            80% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+        }
+        audio {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Para ti, Cielito</h1>
+    <p>Espero que te guste esta serenata llena de amor.</p>
+    <audio controls autoplay loop>
+        <source src="https://www.dropbox.com/scl/fi/c7z5340m0ypre3t9e559v/Ricardo-Montaner-Tan-Enamorados.mp3?rlkey=qiwj97hqqg498eeigo1j74r15&raw=1" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️💝💖';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 5 + 5 + 's';
+            document.body.appendChild(heart);
+
+            heart.addEventListener('animationend', function() {
+                heart.remove();
+            });
+        }
+
+        setInterval(createHeart, 200); // Crea corazones cada 200 milisegundos
+    </script>
+</body>
+</html>
